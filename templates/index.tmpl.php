@@ -2,7 +2,7 @@
 <html lang="en">
 
   <head>
-    <meta name="viewport" content="width=900">
+    <meta name="viewport" content="<?=(isset($editor) && $editor === 'achievements') ? 'width=device-width, initial-scale=1' : 'width=900'?>">
     <meta http-equiv="Content-type" content="text/html;charset=UTF-8">
     <script>
       function gotosite(site) { if (site != "") { self.location=site; } }
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="css/peq.css" type="text/css">
   </head>
 
-  <body>
+  <body class="<?=(isset($editor) && $editor === 'achievements') ? 'achievement-editor-page' : ''?>">
     <div id="container">
       <div id="header">
         <a href="index.php"><img src="images/peq_editor.gif" title="Home" border="0" alt="PEQ Editor Banner"></a>

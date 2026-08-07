@@ -134,6 +134,9 @@ switch ($editor) {
     $searchbar->set('currtask', $tskid);
     $searchbar->set('tasks', $tasks);
     break;
+  case 'achievements':
+    // Achievement pages provide their own search and section navigation.
+    break;
   case 'items':
     $npcs = npcs();
     $searchbar = new Template("templates/searchbar/searchbar.items.tmpl.php");
@@ -253,6 +256,7 @@ function build_tabs() {
   $tabstatus32 = "off";
   $tabstatus33 = "off";
   $tabstatus34 = "off";
+  $tabstatus35 = "off";
 
   $zoneurl = "";
   $npcurl = "";
@@ -303,6 +307,9 @@ function build_tabs() {
       break;
     case 'tasks':
       $tabstatus12 = "on";
+      break;
+    case 'achievements':
+      $tabstatus35 = "on";
       break;
     case 'items':
       $tabstatus13 = "on";
@@ -392,6 +399,7 @@ function build_tabs() {
         <div class=\"$tabstatus10\"><a href=\"index.php?editor=server\">Server</a></div>
         <div class=\"$tabstatus11\"><a href=\"index.php?editor=adventures$zoneurl$npcurl\">Adventures</a></div>
         <div class=\"$tabstatus12\"><a href=\"index.php?editor=tasks\">Tasks</a></div>
+        <div class=\"$tabstatus35\"><a href=\"index.php?editor=achievements\">Achievements</a></div>
         <div class=\"$tabstatus13\"><a href=\"index.php?editor=items\">Items</a></div><br><br>
         <div class=\"$tabstatus14\"><a href=\"index.php?editor=player\">Players</a></div>
         <div class=\"$tabstatus15\"><a href=\"index.php?editor=account\">Accounts</a></div>
